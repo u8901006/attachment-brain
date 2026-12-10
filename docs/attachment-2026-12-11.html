@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Attachment Brain &middot; 依附關係文獻日報 &middot; 2026年12月11日</title>
+<meta name="description" content="2026年12月11日 依附關係文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .utility-reason { font-size: 12px !important; color: var(--accent) !important; opacity: 0.85; margin-top: 4px; }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 110px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-banner { margin-top: 48px; display: flex; flex-direction: column; gap: 12px; animation: fadeUp 0.5s ease 0.4s both; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-info { flex: 1; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .link-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  .coffee-card { background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%); border-color: #f59e0b40; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🔗</div>
+    <div class="header-text">
+      <h1>Attachment Brain &middot; 依附關係文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月11日</span>
+        <span class="badge badge-count">📊 10 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日文獻集中在依附理論在不同人群與情境中的應用，涵蓋性功能障礙、成人依附結構、產前情感與決策以及醫療環境下的生理機制。關鍵亮點包括：1) 在前列腺早洩研究中，情緒調節困難在附不安與射精潛時程間的中介機制；2) 在LGB成年人中，依附、內 homophobia 與害怕親密的複合型態識別；3) 產前依附雖非決定流產的主要因素，但揭示了信仰與醫療因素的優先性。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#1</span>
+        <span class="emoji-icon">💔</span>
+        <span class="utility-mid">中實用性</span>
+      </div>
+      <h3>Attachment Insecurity and Emotion Regulation Difficulties in Lifelong Premature Ejaculation: A Multicenter Case-Control Study</h3>
+      <p class="journal-source">Journal of sex & marital therapy &middot; Attachment Insecurity and Emotion Regulation Difficulties in Lifelong Premature Ejaculation: A Multicenter Case-Control Study</p>
+      <p>在1000例終身早洩男性與1000例對照組中，依焦與回避皆顯著預測早洩，情緒調節困難在附焦與射精潛時程間起顯著中介作用，提示情緒調節訓練作為性功能障礙輔助治療的潛在方向。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">1000例終身早洩男性與1000例健康對照組</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無特定介入（觀察性研究），測量附不安、回避與情緒調節能力</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">健康對照組</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">情緒調節困難在附焦與射精潛時程間之中介效果顯著；附避在陰道射精潛時程之間接效果顯著</span></div>
+      </div>
+      <p class="utility-reason">💡 結果可指引治療重點從單純醫療轉向心理介入，情緒調節訓練易於臨床實踐導入。</p>
+      <div class="card-footer">
+        <span class="tag">依附焦慮</span><span class="tag">依附回避</span><span class="tag">情緒調節</span><span class="tag">成人依附</span><span class="tag">性醫學</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43164371/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#2</span>
+        <span class="emoji-icon">🌈</span>
+        <span class="utility-high">高實用性</span>
+      </div>
+      <h3>Latent Profiles of Attachment, Internalized Homophobia, and Fear of Intimacy in Portuguese LGB Adults: A Person-Centered Analysis</h3>
+      <p class="journal-source">Journal of homosexuality &middot; Latent Profiles of Attachment, Internalized Homophobia, and Fear of Intimacy in Portuguese LGB Adults: A Person-Centered Analysis</p>
+      <p>透過潛類分析識別出三種人群畫像：安全（23%）、中等（62%）與高焦慮/高內 homophobia（15%），發現恐親密—特別是棄避組成分—是組織依焦與內 homophobia 為污名化配置的關鍵組成部分，提示在 LGB 群體中整合恐親密方可更完整地理解依附不安的污染機制。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">249例葡萄牙 LGB 成年人</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無特定介入（問卷與潛類分析），測量依附、內 homophobia 與恐親密</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">三種潛類畫像間比較</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">識別出三種依附相關人群畫像，恐親密與依焦/內 homophoba 的正向關聯支持其為污染形態而非獨立維度</span></div>
+      </div>
+      <p class="utility-reason">💡 潛類分析結果直接指引針對 LGB 客群之分層介入，發現恐親密作為依焦與內 homophoba 之橋樑，具有明確的治療導向意義。</p>
+      <div class="card-footer">
+        <span class="tag">依附焦慮</span><span class="tag">內 homophobia</span><span class="tag">害怕親密</span><span class="tag">LGB 群體</span><span class="tag">人中心分析</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43162246/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#3</span>
+        <span class="emoji-icon">🤰</span>
+        <span class="utility-mid">中實用性</span>
+      </div>
+      <h3>Parental prenatal attachment and termination decisions after a fetal anomaly diagnosis</h3>
+      <p class="journal-source">The journal of maternal-fetal & neonatal medicine &middot; Parental prenatal attachment and termination decisions after a fetal anomaly diagnosis</p>
+      <p>產前依附分數在終止與繼續妊娠間無顯著差異，表明終止妊娠的決定更受異常嚴重程度、親本對胎兒權利信仰及家庭社會壓力等因素影響，而非依附強弱。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">52對產前確認胎兒異常之夫婦（26例終止組、26例繼續組）</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無特定介入（觀察性研究），測量母乳產前依附與父乳產前依附</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">終止組與繼續組比較</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">母子產前依附無顯著差異；決定主要受異常嚴重度、宗教信仰與社會壓力影響</span></div>
+      </div>
+      <p class="utility-reason">💡 安撫夫婦與醫療團隊的預期，避免因誤以為依附薄弱而產生不必要的心理困擾，轉而關注醫療與信仰因素。</p>
+      <div class="card-footer">
+        <span class="tag">產前依附</span><span class="tag">胎兒異常</span><span class="tag">終止決策</span><span class="tag">父母依附</span><span class="tag">倫理諮商</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43162025/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#4</span>
+        <span class="emoji-icon">🦠</span>
+        <span class="utility-mid">中實用性</span>
+      </div>
+      <h3>Efficacy of a liquorice-infused chitosan local drug delivery system as an adjunct to nonsurgical periodontal therapy in periodontitis</h3>
+      <p class="journal-source">Journal of oral biology and craniofacial research &middot; Efficacy of a liquorice-infused chitosan local drug delivery system as an adjunct to nonsurgical periodontal therapy in periodontitis: a randomized split-mouth clinical trial</p>
+      <p>金銀花嵌入型膠囊顯著優於單純膠囊，在 plaque index、gingival index 與 probing pocket depth 等臨床參數上表現出統計顯著改善，提示草本藥物載體作為 periodontal therapy 之有效輔助選項。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">30例慢性牙周病患者（接受拆分口臨床試驗）</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">甘草植物提取物嵌入型膠囊作為牙周治療輔助</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">單純膠囊對照組</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">plaque、gingival inflammation 與 probing pocket depth 減少顯著優於對照組；clinical attachment gain 改善優異</span></div>
+      </div>
+      <p class="utility-reason">💡 屬於輔助治療，適用於重視生物相容性與草本藥物之牙科臨床，但需注意長期效果與成本效益。</p>
+      <div class="card-footer">
+        <span class="tag">依附神經生物學</span><span class="tag">親本敏感度</span><span class="tag">局部藥物遞送</span><span class="tag">牙周病</span><span class="tag">輔助治療</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43163898/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#5</span>
+        <span class="emoji-icon">👁️</span>
+        <span class="utility-high">高實用性</span>
+      </div>
+      <h3>PG545 suppresses HSV-1 infection and corneal neovascularization associated with ERK1/2 and JAK2/STAT3 signaling</h3>
+      <p class="journal-source">Journal of virology &middot; PG545 suppresses HSV-1 infection and corneal neovascularization associated with ERK1/2 and JAK2/STAT3 signaling</p>
+      <p>PG545 作為抗病毒與抗血管新生雙重作用分子，透過抑制 ERK1/2 與 JAK2/STAT3 信號通路，有效抑制 HSV-1 導致之角膜新生血管與組織損傷，支援其作為治療角膜瘢痕視力損失之治療候選藥物。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">HSV-1 感染之角膜疾病小鼠模型與人類角膜上皮細胞</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">PG545 (pixatimod) 藥物治療</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">車載控制組</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">抑制病毒複製、降低炎症與血管新生因子（VEGFA, MMP2/9, IL-6, IL-17）表達，抑制角膜新生血管</span></div>
+      </div>
+      <p class="utility-reason">💡 作為創新抗病毒與抗炎藥物，具臨床轉化潛力，尤其在眼科病毒感染與 corneal neovascularization 之管理具有直接意義。</p>
+      <div class="card-footer">
+        <span class="tag">依附神經生物學</span><span class="tag">角膜新生血管</span><span class="tag">HSV-1</span><span class="tag">抗炎</span><span class="tag">抗病毒</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43164623/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">💔</span>
+        <span class="utility-mid utility-sm">中</span>
+      </div>
+      <h3>Attachment Insecurity and Emotion Regulation Difficulties in Lifelong Premature Ejaculation: A Multicenter Case-Control Study</h3>
+      <p class="journal-source">Journal of sex & marital therapy</p>
+      <p>雖同主題，但本文為 TOP 1 選取，此處補遺：探討附不安與情緒調節困難在終身早洩中的關聯，發現二者顯著相關，並於中介分析中證實情緒調節困難部分中介了附焦與射精潛時程之間的關係。</p>
+      <div class="card-footer">
+        <span class="tag">依附焦慮</span><span class="tag">情緒調節</span><span class="tag">成人依附</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43164371/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🌈</span>
+        <span class="utility-high utility-sm">高</span>
+      </div>
+      <h3>Latent Profiles of Attachment, Internalized Homophobia, and Fear of Intimacy in Portuguese LGB Adults: A Person-Centered Analysis</h3>
+      <p class="journal-source">Journal of homosexuality</p>
+      <p>同 TOP 2 選取，略作補充：潛類分析識別出三種畫像，發示恐親密是組織依附不安與內 homophobia 為污染配置的關鍵組成部分，強調在 LGB 群體中整合恐親密方可更完整理解依附不安機制。</p>
+      <div class="card-footer">
+        <span class="tag">依附焦慮</span><span class="tag">內 homophobia</span><span class="tag">恐親密</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43162246/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🤰</span>
+        <span class="utility-mid utility-sm">中</span>
+      </div>
+      <h3>Parental prenatal attachment and termination decisions after a fetal anomaly diagnosis</h3>
+      <p class="journal-source">The journal of maternal-fetal & neonatal medicine</p>
+      <p>同 TOP 3 選取，補充指出：雖產前依附分數未區分終止與繼續群體，但研究揭示決定主要受異常嚴重度、宗教信仰與社會壓力影響，提醒臨床人員在諮商時不應過度歸因於依附水平。</p>
+      <div class="card-footer">
+        <span class="tag">產前依附</span><span class="tag">胎兒異常</span><span class="tag">終止決策</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43162025/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🦠</span>
+        <span class="utility-mid utility-sm">中</span>
+      </div>
+      <h3>Efficacy of a liquorice-infused chitosan local drug delivery system as an adjunct to nonsurgical periodontal therapy in periodontitis</h3>
+      <p class="journal-source">Journal of oral biology and craniofacial research</p>
+      <p>同 TOP 4 選取，補充指出：金銀花植物提取物之抗炎特性與膠囊載體系統結合，在 plaque 控制與牙龈炎減少上表現優異，為牙周治療提供了一種生物相容性與有效性兼顧的輔助選項。</p>
+      <div class="card-footer">
+        <span class="tag">親本敏感度</span><span class="tag">局部藥物遞送</span><span class="tag">牙周病</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43163898/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">👁️</span>
+        <span class="utility-high utility-sm">高</span>
+      </div>
+      <h3>PG545 suppresses HSV-1 infection and corneal neovascularization associated with ERK1/2 and JAK2/STAT3 signaling</h3>
+      <p class="journal-source">Journal of virology</p>
+      <p>同 TOP 5 選取，補充指出：PG545 不僅具抗病毒效力，更能透過抑制炎症與血管新生信號通路達成治療效果，支援其作為治療角膜新生血管與視力損失之潛在藥物，但仍需後續人體臨床驗證。</p>
+      <div class="card-footer">
+        <span class="tag">角膜新生血管</span><span class="tag">抗病毒</span><span class="tag">抗炎</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43164623/" target="_blank">PubMed →</a>
+      </div>
+    </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+      <div class="topic-row">
+        <span class="topic-name">依附理論</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+        <span class="topic-count">7</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">成人依附</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:86%"></div></div>
+        <span class="topic-count">6</span>
+      </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">依附理論</span><span class="keyword">成人依附</span><span class="keyword">情緒調節</span><span class="keyword">性功能障礙</span><span class="keyword">產前依附</span><span class="keyword">牙周治療</span><span class="keyword">角膜新生血管</span><span class="keyword">抗病毒</span><span class="keyword">LGB 群體</span><span class="keyword">內 homophobia</span></div></div>
+
+  <div class="links-banner">
+    <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">🏥</span>
+      <span class="link-info">
+        <span class="link-name">李政洋身心診所首頁</span>
+        <span class="link-desc">專業身心科醫療服務</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">📬</span>
+      <span class="link-info">
+        <span class="link-name">訂閱電子報</span>
+        <span class="link-desc">接收最新心理健康資訊</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="link-card coffee-card" target="_blank">
+      <span class="link-icon">☕</span>
+      <span class="link-info">
+        <span class="link-name">Buy Me a Coffee</span>
+        <span class="link-desc">支持我們繼續提供優質內容</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/attachment-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
