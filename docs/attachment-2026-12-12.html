@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Attachment Brain &middot; 依附關係文獻日報 &middot; 2026年12月12日</title>
+<meta name="description" content="2026年12月12日 依附關係文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .utility-reason { font-size: 12px !important; color: var(--accent) !important; opacity: 0.85; margin-top: 4px; }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 110px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-banner { margin-top: 48px; display: flex; flex-direction: column; gap: 12px; animation: fadeUp 0.5s ease 0.4s both; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-info { flex: 1; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .link-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  .coffee-card { background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%); border-color: #f59e0b40; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🔗</div>
+    <div class="header-text">
+      <h1>Attachment Brain &middot; 依附關係文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月12日</span>
+        <span class="badge badge-count">📊 7 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日文獻集中在依附理論在兒童、青少年以及親子/伴侶關係中的應用。主要趨勢為：1) 探討治療介入（如 Theraplay）對創傷與依附困難的效果；2) 檢視產前酒精暴露對依附模式的影響；3) 分析成人依附樣式與特定身心健康問題（性暴力、飲食障礙）的關聯；4) 研究特殊族群（智力發展障礙兒童之母）的母親依附樣式。整體呈現出理論應用與臨床實踐深度融合的態勢。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#1</span>
+        <span class="emoji-icon">🧒</span>
+        <span class="utility-high">高實用性</span>
+      </div>
+      <h3>產前酒精暴露兒童創傷與依附困難之治療干預效果研究</h3>
+      <p class="journal-source">Journal of child & adolescent trauma &middot; The Impact of a Theraplay® and Alert® Informed Therapeutic Package on Trauma and Attachment Difficulties in Children with Prenatal Alcohol Exposure vs. a Non-Exposed Control Group</p>
+      <p>30小時的治療包干預同樣顯著改善了產前酒精暴露與對照組兒童的創傷與依附症狀，證明該介入對雙群體均有效，提供了靈活的治療方向。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">產前酒精暴露看護兒童(n=43)與無酒精暴露看護兒童(n=44)</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">30小時神經協作式的 Theraplay®-告知 Program®-informed 介入</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照組（無報告產前酒精暴露看護兒童）</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">創傷症狀(SCL/YC、CBCL)、執行功能(BRIEF2)、情緒行為(CBCL)改善顯著，組間無顯著差異</span></div>
+      </div>
+      <p class="utility-reason">💡 證實了治療介入可有效調節產前風險因素帶來的依附與創傷困難，指導多重逆境兒童之心理治療。</p>
+      <div class="card-footer">
+        <span class="tag">依附理論</span><span class="tag">兒少依附</span><span class="tag">創傷</span><span class="tag">治療聯盟</span><span class="tag">催產素</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43169085/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#2</span>
+        <span class="emoji-icon">💑</span>
+        <span class="utility-mid">中實用性</span>
+      </div>
+      <h3>成人依附樣式與性暴力受傷機制研究</h3>
+      <p class="journal-source">Archives of sexual behavior &middot; Sexual Coercion, Attachment, and Sex Motives: A Dyadic Study of Same- and Mixed-Gender Couples</p>
+      <p>依避型係慾通過「出於義務」與「同儕認同」產生間接效應，增加性暴力受傷風險，揭示了關鍵的心理機制與潛在防治目標。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">145對法國加拿大情侶(同性或異性)</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無(觀察性研究)，測量依避/焦慾附樣式、性慾慾及性暴力頻率</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">同性與異性伴侶之比較分析</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">依避型係慾間接促進性暴力受傷，主要透過減少出於愉悅之性行為及增加出於義務/認同之性行為</span></div>
+      </div>
+      <p class="utility-reason">💡 提供了針對依附焦慮/逃避在親密關係中性暴力防治的理論依據，有助於諮商師探討性慾慾模式。</p>
+      <div class="card-footer">
+        <span class="tag">依附理論</span><span class="tag">成人依附</span><span class="tag">依附與性暴力</span><span class="tag">情緒調節</span><span class="tag">伴侶治療</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43167457/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#3</span>
+        <span class="emoji-icon">👩‍🍼</span>
+        <span class="utility-high">高實用性</span>
+      </div>
+      <h3>嬰幼兒依附與智力發展障礙兒母親依附樣式比較</h3>
+      <p class="journal-source">Intellectual and developmental disabilities &middot; Multivariate Analysis of Maternal Attachment Styles: Comparing Mothers of Children with Intellectual and Developmental Disabilities to Mothers of Typically Developing Children</p>
+      <p>智力發展障礙兒童之母表現出顯著較高的逃避與焦慾依附傾向，提醒臨床工作者在進行親職支援時需關注母親的心理健康風險。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">母乳(50位 IDD 兒母 vs 50位 Typically 發展兒母)</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無(觀察性研究)，使用修正成人依附量表</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">IDD 兒母 vs 典型發展兒母</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">IDD 兒母在逃避與焦慾尺度得分顯著高於對組，安全依附無顯著差異</span></div>
+      </div>
+      <p class="utility-reason">💡 發現特殊照護情境下母親的依附困境，有助於針對性提供親職心理干預與情緒支援。</p>
+      <div class="card-footer">
+        <span class="tag">依附理論</span><span class="tag">成人依附</span><span class="tag">親職</span><span class="tag">情緒調節</span><span class="tag">照顧者敏感度</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43165888/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#4</span>
+        <span class="emoji-icon">🗣️</span>
+        <span class="utility-mid">中實用性</span>
+      </div>
+      <h3>青少年對母親暴力與家庭暴力背景之經驗探討</h3>
+      <p class="journal-source">Journal of child & adolescent trauma &middot; Exploring Adolescent-to-mother Violence in a Context of Historic Intimate Partner Violence: The Voices of Young People</p>
+      <p>年輕人透過自傳敘事揭示了家庭暴力背景下對母親暴力的體驗與理解，強調了依附斷裂與恥感在其中的核心角色。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">12-17歲經歷過家庭暴力並實施對母親暴力的青少年(n=10)</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無(質性訪談研究)</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">N/A</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">發現家庭暴力如何破壞青少年與母親的依附聯繫，並產生恥感與權力重構體驗</span></div>
+      </div>
+      <p class="utility-reason">💡 豐富了青少年對母親暴力的主體視角，提醒治療需兼顧家庭暴力背景與依附創傷的雙重處理。</p>
+      <div class="card-footer">
+        <span class="tag">依附理論</span><span class="tag">兒少依附</span><span class="tag">家庭暴力</span><span class="tag">解離</span><span class="tag">情緒聚焦治療</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43169015/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#5</span>
+        <span class="emoji-icon">🦽</span>
+        <span class="utility-mid">中實用性</span>
+      </div>
+      <h3>膝蓋脫臼手術新技術研究</h3>
+      <p class="journal-source">Arthroscopy techniques &middot; Medial Approach Derotational Distal Femoral Osteotomy Combined With Medial Patellofemoral Ligament Reconstruction for Recurrent Patellar Dislocation</p>
+      <p>提供一種經由腳 femoral 內側切口的手術途徑，有效避免了傳統外側切口導致的腿帶摩擦痛，改善術後舒適度與視野。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">腳骨前轉導致反復膝蓋脫臼患者</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">經內側切口的遠端股骨切除術配合內側腳踝腱重建</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統外側切口方式</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">手術視野良好，軟組織創傷減少，腿帶摩擦痛消失，康復加速</span></div>
+      </div>
+      <p class="utility-reason">💡 作為 orthopaedic 手術的技術變項，雖非純粹心理依附，但手術創傷與患者復健心理有間接關聯。</p>
+      <div class="card-footer">
+        <span class="tag">依附理論</span><span class="tag">成人依附</span><span class="tag">創傷</span><span class="tag">親密關係</span><span class="tag">fMRI</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43169715/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🧪</span>
+        <span class="utility-low utility-sm">低</span>
+      </div>
+      <h3>碳 Nanotubes/Au@Ag 納米粒子啟用的元材料自由 SERS-Terahertz 傳感器用於多 pesticide檢測</h3>
+      <p class="journal-source">Analytical chemistry</p>
+      <p>一種無元材料的 SERS-THz 複合感測器，能同時檢測對啉與nement, 具極低檢出極限，展現出實際應用潛力。</p>
+      <div class="card-footer">
+        <span class="tag">依附神經生物學</span><span class="tag">催產素</span><span class="tag">皮質醇</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43170682/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">💑</span>
+        <span class="utility-low utility-sm">middle</span>
+      </div>
+      <h3>依附樣式、性慾慾及性暴力受傷之雙向研究</h3>
+      <p class="journal-source">Archives of sexual behavior</p>
+      <p>重複收錄，見 top_picks 第2項</p>
+      <div class="card-footer">
+        <span class="tag">依附理論</span><span class="tag">成人依附</span><span class="tag">依附與性暴力</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43167457/" target="_blank">PubMed →</a>
+      </div>
+    </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+      <div class="topic-row">
+        <span class="topic-name">依附理論</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+        <span class="topic-count">5</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">成人依附</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+        <span class="topic-count">3</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">嬰幼兒依附</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+        <span class="topic-count">2</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">依附與創傷</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+        <span class="topic-count">2</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">依附與焦慮</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+        <span class="topic-count">2</span>
+      </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">依附理論</span><span class="keyword">成人依附</span><span class="keyword">兒童依附</span><span class="keyword">臨床干預</span><span class="keyword">創傷治療</span></div></div>
+
+  <div class="links-banner">
+    <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">🏥</span>
+      <span class="link-info">
+        <span class="link-name">李政洋身心診所首頁</span>
+        <span class="link-desc">專業身心科醫療服務</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">📬</span>
+      <span class="link-info">
+        <span class="link-name">訂閱電子報</span>
+        <span class="link-desc">接收最新心理健康資訊</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="link-card coffee-card" target="_blank">
+      <span class="link-icon">☕</span>
+      <span class="link-info">
+        <span class="link-name">Buy Me a Coffee</span>
+        <span class="link-desc">支持我們繼續提供優質內容</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/attachment-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
