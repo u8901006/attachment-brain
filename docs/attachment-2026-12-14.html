@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Attachment Brain &middot; 依附關係文獻日報 &middot; 2026年12月14日</title>
+<meta name="description" content="2026年12月14日 依附關係文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .utility-reason { font-size: 12px !important; color: var(--accent) !important; opacity: 0.85; margin-top: 4px; }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 110px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-banner { margin-top: 48px; display: flex; flex-direction: column; gap: 12px; animation: fadeUp 0.5s ease 0.4s both; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-info { flex: 1; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .link-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  .coffee-card { background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%); border-color: #f59e0b40; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🔗</div>
+    <div class="header-text">
+      <h1>Attachment Brain &middot; 依附關係文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月14日</span>
+        <span class="badge badge-count">📊 9 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日文獻集中探討了依附理論在不同人群與情境中的應用，從青少年群體的受害者行為到小兒眼科急症管理，再至病毒學層面的分子機制。其中，Bullying Involvement study 以其大規模樣本與理論驗證成為焦點，而Ocular tick attachment case report則提供了低風險臨床處理的實務參考。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#1</span>
+        <span class="emoji-icon">📊</span>
+        <span class="utility-mid">中實用性</span>
+      </div>
+      <h3>Attachment Styles and Bullying Involvement: The Role of Resilience in a Structural Model.</h3>
+      <p class="journal-source">Journal of interpersonal violence &middot; Attachment Styles and Bullying Involvement: The Role of Resilience in a Structural Model.</p>
+      <p>大規模青少年研究確證：安全依附可同時預防加害與受害，焦慮型依附促進加害，回避型依附則保護免受加害，但韌性僅直接預測受害，未作為依附與施暴間的調節媒介。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">1,133名10-16歲土耳其學生</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無，為觀察性/結構模型研究</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同依附類型間比較</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">攻擊與受害行為之 structural pathway</span></div>
+      </div>
+      <p class="utility-reason">💡 提供理論基礎，提醒在處理青少年衝突時須同時考量依附歷史與個體韌性，而非期待二者單純 mediation。</p>
+      <div class="card-footer">
+        <span class="tag">依附理論</span><span class="tag">成人依附</span><span class="tag">青少年</span><span class="tag">攻擊行為</span><span class="tag">韌性</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43180942/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#2</span>
+        <span class="emoji-icon">🔬</span>
+        <span class="utility-low">低實用性</span>
+      </div>
+      <h3>Targeting Hantaan virus envelope glycoprotein Gn with antiviral peptides: computational insights into viral attachment and fusion inhibition.</h3>
+      <p class="journal-source">Virus genes &middot; Targeting Hantaan virus envelope glycoprotein Gn with antiviral peptides: computational insights into viral attachment and fusion inhibition.</p>
+      <p>計算生物學篩選發現三個候選肽，透過阻斷病毒Gn蛋白之受結合熱點，阻礙病毒由前融合至後融合轉態，顯示潛在抗黃病毒應用前景。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">理論模型（HTNV病毒Gn蛋白）</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">抗病毒肽 (DRAVPe00886, DRAVPe00314, DRAVPe00483)</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">負控與參考對照 (Griffithsin)</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">結合親和力與靜態模擬結果</span></div>
+      </div>
+      <p class="utility-reason">💡 僅為計算預測階段，仍需體外與體內驗證，距離臨床應用仍遙遙無期。</p>
+      <div class="card-footer">
+        <span class="tag">病毒附著</span><span class="tag">分子機制</span><span class="tag">抗病毒肽</span><span class="tag">計算生物學</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43179382/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#3</span>
+        <span class="emoji-icon">👁️</span>
+        <span class="utility-high">高實用性</span>
+      </div>
+      <h3>Pediatric Ocular Tick Attachment Managed Without Systemic Antibiotics: A Case Report.</h3>
+      <p class="journal-source">Journal of pediatric health care : official publication of National Association of Pediatric Nurse Associates & Practitioners &middot; Pediatric Ocular Tick Attachment Managed Without Systemic Antibiotics: A Case Report.</p>
+      <p>兒童結膜黏膜上之蜱蟲附著，經局部移除與局部抗生素即可治癒，無需系統性抗生素，強調當無高傳染風險時，保守處理即足夠。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">4歲兒童</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">局部移除+局部抗生素</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無系統抗生素對比</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">症狀完全消失，無併發症</span></div>
+      </div>
+      <p class="utility-reason">💡 提供明確的臨床路徑：對於無高風險蜱傳疾病之結膜蜱附著，局部處置即為安全有效，可減少抗生素濫用。</p>
+      <div class="card-footer">
+        <span class="tag">兒科</span><span class="tag">結膜</span><span class="tag">蜱蟲</span><span class="tag">感染控制</span><span class="tag">急症</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43180970/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#4</span>
+        <span class="emoji-icon">🧬</span>
+        <span class="utility-mid">中實用性</span>
+      </div>
+      <h3>Efficient Isolation and Neurosphere Culture of Mouse Enteric Neural Crest Cells (ENCCs).</h3>
+      <p class="journal-source">Methods in molecular biology (Clifton, N.J.) &middot; Efficient Isolation and Neurosphere Culture of Mouse Enteric Neural Crest Cells (ENCCs).</p>
+      <p>提供一套標準化流程，透過酶解離+機械剝離+超低附著培養，有效分離並擴增小鼠腦腸神經幹細胞，支援後續神經科學研究與再生醫學應用。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">小鼠胚胎腸管</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">酶解離+機械剝離+超低附著培養</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統分離方式對比</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">有效獲取可擴增之ENCC神經球</span></div>
+      </div>
+      <p class="utility-reason">💡 作為再生醫學與神經科學研究的基礎方法，直接關聯未來之細胞治療可能，但屬實驗層面。</p>
+      <div class="card-footer">
+        <span class="tag">神經幹細胞</span><span class="tag">腸神經系統</span><span class="tag">再生醫學</span><span class="tag">方法學</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43179374/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#5</span>
+        <span class="emoji-icon">🏥</span>
+        <span class="utility-high">高實用性</span>
+      </div>
+      <h3>Radiological and Surgical Evaluation of Anatomical Variations of the Frontal Recess and Their Impact on Endoscopic Management of Frontal Sinus Disease.</h3>
+      <p class="journal-source">Acta otorrinolaringologica espanola &middot; Radiological and Surgical Evaluation of Anatomical Variations of the Frontal Recess and Their Impact on Endoscopic Management of Frontal Sinus Disease.</p>
+      <p>CT評估前庭腔解剖變異，發現小型agger nasi cell、特定uncinate process附著型態及狹窄前庭孔是內視鏡手術中難度增加的關鍵預測因子。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">40例慢性前鼻竇炎患者</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">腦部多平面CT評估+內視鏡鼻竇手術</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">手術難度分級</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">手術易困難度與解剖變異關聯</span></div>
+      </div>
+      <p class="utility-reason">💡 提供詳細的預手術CT評估指標，外科醫生可依此預判手術難度，提升手術安全與成功率。</p>
+      <div class="card-footer">
+        <span class="tag">鼻竇</span><span class="tag">內視鏡手術</span><span class="tag">解剖學</span><span class="tag">外科計畫</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43179967/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🔬</span>
+        <span class="utility-low utility-sm">低</span>
+      </div>
+      <h3>Targeting Hantaan virus envelope glycoprotein Gn with antiviral peptides: computational insights into viral attachment and fusion inhibition.</h3>
+      <p class="journal-source">Virus genes</p>
+      <p>系統性篩選1327種抗病毒肽，對HTNV-Gn蛋白進行分子對接與MD模擬，識別三種高親和力候選肽，阻斷病毒附著與融合過程。</p>
+      <div class="card-footer">
+        <span class="tag">病毒附著</span><span class="tag">分子機制</span><span class="tag">抗病毒肽</span><span class="tag">計算生物學</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43179382/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🧬</span>
+        <span class="utility-mid utility-sm">中</span>
+      </div>
+      <h3>Efficient Isolation and Neurosphere Culture of Mouse Enteric Neural Crest Cells (ENCCs).</h3>
+      <p class="journal-source">Methods in molecular biology (Clifton, N.J.)</p>
+      <p>描述從胚胎小鼠腸管分離ENCC的實作流程，結合酶解離、機械剝離與超低附著培養條件，達成可靠之神經球擴增。</p>
+      <div class="card-footer">
+        <span class="tag">神經幹細胞</span><span class="tag">腸神經系統</span><span class="tag">再生醫學</span><span class="tag">方法學</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43179374/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">👁️</span>
+        <span class="utility-high utility-sm">高</span>
+      </div>
+      <h3>Pediatric Ocular Tick Attachment Managed Without Systemic Antibiotics: A Case Report.</h3>
+      <p class="journal-source">Journal of pediatric health care : official publication of National Association of Pediatric Nurse Associates & Practitioners</p>
+      <p>個案報導4歲兒童結膜蜱附著，局部移除+局部抗生素即痊癒，證實無高傳染風險時可避免系統抗生素使用。</p>
+      <div class="card-footer">
+        <span class="tag">兒科</span><span class="tag">結膜</span><span class="tag">蜱蟲</span><span class="tag">感染控制</span><span class="tag">急症</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43180970/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🏥</span>
+        <span class="utility-high utility-sm">高</span>
+      </div>
+      <h3>Radiological and Surgical Evaluation of Anatomical Variations of the Frontal Recess and Their Impact on Endoscopic Management of Frontal Sinus Disease.</h3>
+      <p class="journal-source">Acta otorrinolaringologica espanola</p>
+      <p>前庭腔解剖變異（如小型agger nasi、特定uncinate型態、狹窄前庭孔）與內視鏡手術難度顯著相關，提供預手術評估的影像生物標誌。</p>
+      <div class="card-footer">
+        <span class="tag">鼻竇</span><span class="tag">內視鏡手術</span><span class="tag">解剖學</span><span class="tag">外科計畫</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43179967/" target="_blank">PubMed →</a>
+      </div>
+    </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+      <div class="topic-row">
+        <span class="topic-name">依附理論</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+        <span class="topic-count">3</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">成人依附</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:67%"></div></div>
+        <span class="topic-count">2</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">蜱蟲附著</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">抗病毒</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">鼻竇手術</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">神經幹細胞</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+        <span class="topic-count">1</span>
+      </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">依附理論</span><span class="keyword">成人依附</span><span class="keyword">青少年</span><span class="keyword">攻擊行為</span><span class="keyword">韌性</span><span class="keyword">蜱蟲附著</span><span class="keyword">結膜</span><span class="keyword">抗病毒肽</span><span class="keyword">分子機制</span><span class="keyword">計算生物學</span><span class="keyword">鼻竇手術</span><span class="keyword">解剖學</span><span class="keyword">神經幹細胞</span><span class="keyword">再生醫學</span></div></div>
+
+  <div class="links-banner">
+    <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">🏥</span>
+      <span class="link-info">
+        <span class="link-name">李政洋身心診所首頁</span>
+        <span class="link-desc">專業身心科醫療服務</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">📬</span>
+      <span class="link-info">
+        <span class="link-name">訂閱電子報</span>
+        <span class="link-desc">接收最新心理健康資訊</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="link-card coffee-card" target="_blank">
+      <span class="link-icon">☕</span>
+      <span class="link-info">
+        <span class="link-name">Buy Me a Coffee</span>
+        <span class="link-desc">支持我們繼續提供優質內容</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/attachment-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
